@@ -18,8 +18,8 @@ $requiredValues = @{
     sharepointConnectionRuntimeUrl = $outputs.sharepointConnectionRuntimeUrl
     sharepointSiteUrl = if ($outputs.sharepointSiteUrl) { $outputs.sharepointSiteUrl } else { $outputs.SHAREPOINT_SITE_URL }
     teamsConnectionRuntimeUrl = $outputs.teamsConnectionRuntimeUrl
-    teamsTeamId = $outputs.TEAMS_TEAM_ID
-    teamsChannelId = $outputs.TEAMS_CHANNEL_ID
+    teamsTeamId = if ($outputs.teamsTeamId) { $outputs.teamsTeamId } else { $outputs.TEAMS_TEAM_ID }
+    teamsChannelId = if ($outputs.teamsChannelId) { $outputs.teamsChannelId } else { $outputs.TEAMS_CHANNEL_ID }
     contentUnderstandingEndpoint = $outputs.contentUnderstandingEndpoint
 }
 

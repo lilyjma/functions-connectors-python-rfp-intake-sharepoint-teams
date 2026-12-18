@@ -24,8 +24,8 @@ outputs=$(azd env get-values --output json)
 sharepoint_runtime_url=$(printf '%s' "$outputs" | jq -r '.sharepointConnectionRuntimeUrl // empty')
 sharepoint_site_url=$(printf '%s' "$outputs" | jq -r '.sharepointSiteUrl // .SHAREPOINT_SITE_URL // empty')
 teams_runtime_url=$(printf '%s' "$outputs" | jq -r '.teamsConnectionRuntimeUrl // empty')
-teams_team_id=$(printf '%s' "$outputs" | jq -r '.TEAMS_TEAM_ID // empty')
-teams_channel_id=$(printf '%s' "$outputs" | jq -r '.TEAMS_CHANNEL_ID // empty')
+teams_team_id=$(printf '%s' "$outputs" | jq -r '.teamsTeamId // .TEAMS_TEAM_ID // empty')
+teams_channel_id=$(printf '%s' "$outputs" | jq -r '.teamsChannelId // .TEAMS_CHANNEL_ID // empty')
 content_understanding_endpoint=$(printf '%s' "$outputs" | jq -r '.contentUnderstandingEndpoint // empty')
 
 if [ -z "$sharepoint_runtime_url" ] || [ -z "$sharepoint_site_url" ] ||

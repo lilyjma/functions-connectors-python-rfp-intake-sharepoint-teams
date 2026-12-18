@@ -324,3 +324,9 @@ output sharepointLibraryName string = sharepointLibraryName
 
 @description('SharePoint folder path being monitored (blank = whole library).')
 output sharepointFolderPath string = sharepointFolderPath
+
+@description('Microsoft 365 group ID of the team that receives the summary card.')
+output teamsTeamId string = teamsTeamId
+
+@description('Channel ID within the team that receives the summary card.')
+output teamsChannelId string = teamsChannelId
