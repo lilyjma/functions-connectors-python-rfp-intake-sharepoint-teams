@@ -1,0 +1,22 @@
+# Local settings and secrets
+local.settings.json
+.local-settings-*
+*.env
+
+# Python
+.venv/
+venv/
+.python_packages/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Azure / Functions tooling
+.azure/
+.func/
+__azurite_db*
+__blobstorage__/
+__queuestorage__/
+
+# OS
+.DS_Store

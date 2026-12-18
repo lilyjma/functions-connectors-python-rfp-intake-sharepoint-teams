@@ -1,0 +1,7 @@
+# Do not include azure-functions-worker; the platform manages it.
+azure-functions>=2.4.0 ; python_version >= '3.13'
+azurefunctions-extensions-connectors>=1.0.0
+azure-connectors>=1.1.0
+azure-ai-contentunderstanding>=1.1.0
+azure-identity>=1.25.0
+aiohttp>=3.9
