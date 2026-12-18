@@ -139,56 +139,9 @@ and leverages the function app's managed identity for authentication.
 
    The `prebuilt-layout` analyzer supports PDF, image, Microsoft Office, HTML,
    email, and text-based documents. Content Understanding performs OCR and
-   layout extraction; the application then uses explicit, testable rules to
+   layout extraction; the application then uses explicit, deterministic rules to
    parse the customer and numbered capability headings and map them to SME
    roles. This analyzer does not require a language or embedding model.
-
-## Run automated tests
-
-Create a virtual environment and install the app and test dependencies:
-
-macOS or Linux:
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-```
-
-PowerShell:
-
-```pwsh
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
-```
-
-Run the offline parser and SharePoint-content decoding tests:
-
-```pwsh
-pytest -m "not integration"
-```
-
-To verify the included PDF against the provisioned Microsoft Foundry resource,
-sign in with `az login`. `azd provision` grants the provisioning identity the
-`Cognitive Services User` role.
-
-PowerShell:
-
-```pwsh
-$env:CONTENT_UNDERSTANDING_ENDPOINT = azd env get-value contentUnderstandingEndpoint
-pytest -m integration
-```
-
-macOS or Linux:
-
-```sh
-export CONTENT_UNDERSTANDING_ENDPOINT="$(azd env get-value contentUnderstandingEndpoint)"
-pytest -m integration
-```
-
-If you test against a different account, set its endpoint manually and grant
-your identity the `Cognitive Services User` role first.
 
 ## Run locally
 
@@ -215,8 +168,7 @@ and complete both connector consent flows first.
    sh ./infra/scripts/createlocalsettings.sh --force
    ```
 
-2. Create and activate a virtual environment, then install dependencies (skip
-   if you already did this for the tests):
+2. Create and activate a virtual environment, then install dependencies:
 
    ```sh
    python3 -m venv .venv
@@ -299,7 +251,6 @@ To return the trigger to the deployed Function App, run `azd deploy`. The
 | `function_app.py` | `OnNewFile` connector trigger (Python v2 programming model) and the SharePoint, Content Understanding, and Teams calls. |
 | `rfp_analysis.py` | `RfpDocumentAnalyzer` (Content Understanding `prebuilt-layout`) and the deterministic customer/capability/SME parser. |
 | `sharepoint_file_content.py` | Decodes the SharePoint connector's JSON Base64 file-content response. |
-| `tests/` | `pytest` unit tests and an opt-in live integration test (`-m integration`). |
 | `infra/` | Bicep for the Flex Consumption Function App, Connector Namespace, connections, Content Understanding, and monitoring, plus the azd hook scripts. |
 
 All Azure SDK clients are the async (`aio`) variants and share a single
